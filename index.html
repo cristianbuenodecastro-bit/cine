@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tengo una propuesta para ti...</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c20, #06020e);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #ff3366;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #b3b3b3;
+            margin-bottom: 2rem;
+        }
+
+        .movie-title {
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .select-container {
+            margin: 1.2rem 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #ff3366;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: none;
+            cursor: text;
+            height: 80px;
+            font-size: 0.95rem;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #ff3366;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 2rem;
+            height: 50px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        #btn-yes {
+            background-color: #ff3366;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        #btn-yes:hover {
+            transform: scale(1.05);
+            background-color: #ff1a53;
+        }
+
+        #btn-no {
+            background-color: #33aaff; 
+            color: white;
+            position: absolute;
+            z-index: 10;
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 15px rgba(51, 170, 255, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popcorn-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="invite-card">
+        <!-- Recuerda cambiar TU_URL_DE_FORMSPREE_AQUÍ por tu enlace de Formspree -->
+        <form id="invite-form" action="https://formspree.io/f/mlgkzprj" method="POST">
+            <div id="quiz-section">
+                <div class="popcorn-icon">🍿🎬</div>
+                <h1>¿Vamos al cine?</h1>
+                <p class="subtitle">Se estrena <span class="movie-title">OBSESSION</span> y me encantaría verla contigo. ¿Te hace el plan?</p>
+                
+                <!-- Selector de fecha y hora -->
+                <div class="select-container">
+                    <label for="datetime">Elige cuándo te viene mejor:</label>
+                    <select id="datetime" name="Fecha Seleccionada">
+                        <!-- VIERNES 26 -->
+                        <option value="Viernes 26 de Junio - 17:15h">Viernes 26 de Junio - 17:15h</option>
+                        <option value="Viernes 26 de Junio - 19:50h">Viernes 26 de Junio - 19:50h</option>
+                        <option value="Viernes 26 de Junio - 22:30h">Viernes 26 de Junio - 22:30h</option>
+                        
+                        <!-- SÁBADO 27 -->
+                        <option value="Sábado 27 de Junio - 17:15h">Sábado 27 de Junio - 17:15h</option>
+                        <option value="Sábado 27 de Junio - 19:50h">Sábado 27 de Junio - 19:50h</option>
+                        <option value="Sábado 27 de Junio - 22:30h">Sábado 27 de Junio - 22:30h</option>
+                        
+                        <!-- DOMINGO 28 -->
+                        <option value="Domingo 28 de Junio - 17:15h">Domingo 28 de Junio - 17:15h</option>
+                        <option value="Domingo 28 de Junio - 19:50h">Domingo 28 de Junio - 19:50h</option>
+                        <option value="Domingo 28 de Junio - 22:30h">Domingo 28 de Junio - 22:30h</option>
+                    </select>
+                </div>
+
+                <!-- CAMPO DE OBSERVACIONES -->
+                <div class="select-container">
+                    <label for="notes">Observaciones (opcional):</label>
+                    <textarea id="notes" name="Observaciones" placeholder="¿Algún comentario, preferencia de asientos, palomitas...? ✨"></textarea>
+                </div>
+
+                <div class="buttons-container">
+                    <button type="submit" class="btn" id="btn-yes">¡SÍ! Me encanta</button>
+                    <button type="button" class="btn" id="btn-no">No puedo...</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="success-message" id="success-section">
+            <div class="popcorn-icon">🥳❤️</div>
+            <h1>¡Trato hecho!</h1>
+            <p class="subtitle">Ya no hay marcha atrás. Nos vemos el:</p>
+            <h3 id="chosen-date" style="color: #ff3366; font-size: 1.2rem; margin-bottom: 2rem;"></h3>
+            <p style="font-size: 0.9rem; color: #a0a0a0;">Te paso a buscar o nos vemos allí, ya lo cuadramos 😉</p>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const inviteForm = document.getElementById('invite-form');
+        const quizSection = document.getElementById('quiz-section');
+        const successSection = document.getElementById('success-section');
+        const chosenDateText = document.getElementById('chosen-date');
+        const datetimeSelect = document.getElementById('datetime');
+        const card = document.getElementById('invite-card');
+
+        function initNoButton() {
+            const btnYesWidth = btnYes.offsetWidth;
+            const gap = 20;
+            const offsetFromCenter = (btnYesWidth / 2) + gap;
+            btnNo.style.left = `calc(50% + ${offsetFromCenter}px)`;
+            btnNo.style.top = "0px";
+        }
+        window.onload = initNoButton;
+
+        function moverBotonNo() {
+            const cardRect = card.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            const padding = 20;
+            const maxX = cardRect.width - btnRect.width - padding;
+            const maxY = cardRect.height - btnRect.height - padding;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            // Ajustamos el límite para que el botón no tape los inputs superiores al moverse
+            const randomY = Math.floor(Math.random() * (maxY - 140)) + 10; 
+
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        btnNo.addEventListener('mouseover', moverBotonNo);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverBotonNo();
+        });
+
+        inviteForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const fechaSeleccionada = datetimeSelect.value;
+            chosenDateText.innerText = fechaSeleccionada;
+
+            const data = new FormData(inviteForm);
+            fetch(inviteForm.action, {
+                method: inviteForm.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                quizSection.style.display = 'none';
+                successSection.style.display = 'block';
+            }).catch(error => {
+                quizSection.style.display = 'none';
+                successSection.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
